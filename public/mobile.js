@@ -70,13 +70,17 @@ overlay.onpointerdown=e=>{
 overlay.addEventListener('pointerup',e=>{if(e.target===overlay)fullscreen()},{once:true})
 window.gameState=state=>{
   const [screen,typing,en]=state.split('|')
+  if(screen==='home') el('pause').hidden=true
+  else el('pause').hidden=false
   stage.dataset.screen=screen
   el('fight').hidden=!['ready','play','match','fight','battle','duel','playing','round'].includes(screen)
-  el('hit').textContent=en==='true'?'Hit':'攻击'
-  el('dash').textContent=en==='true'?'Dash':'闪避'
+  if(el('fight').hidden)for(const id of held.keys())release(id)
+  el('hit').ariaLabel=en==='true'?'Hit':'攻击'
+  el('dash').ariaLabel=en==='true'?'Dash':'闪避'
   el('text').hidden=typing!=='true'
   if(el('text').hidden)el('text').value=''
 }
 el('text').oninput=e=>window.typedValue=e.target.value
 for(const t of ['keydown','keyup'])el('text').addEventListener(t,e=>e.stopPropagation())
+
 

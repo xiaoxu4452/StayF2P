@@ -20,13 +20,14 @@ button,#pad{position:absolute;background:#101329b8;color:white;border:2px solid 
 #full{right:1%;top:1%;width:6%;aspect-ratio:1}
 #text{position:absolute;top:5%;left:25%;width:50%;font-size:16px;user-select:text}
 [hidden]{display:none!important}
+button svg{width:65%;height:65%;fill:white;pointer-events:none}
 </style>
 <main>
 <canvas width="1280" height="720" id="canvas" tabindex="0">WebGL 2 required</canvas>
 <div id="touch" hidden>
-<button id="full" aria-label="Fullscreen">⛶</button>
+<button id="full" aria-label="Fullscreen"><svg viewBox="0 0 32 32"><path d="M1 1h11v4H5v7H1zm19 0h11v11h-4V5h-7zM1 20h4v7h7v4H1zm26 0h4v11H20v-4h7z"/></svg></button>
 <div id="fight" hidden><div id="pad"><div id="stick"></div></div>
-<button id="hit">攻击</button><button id="dash">闪避</button></div>
+<button id="hit"><svg viewBox="0 0 32 32"><path d="M29 2l-2 8-14 13-4-4L22 4zM5 17l10 10 2-2L7 15zM2 27l6-6 3 3-6 6z"/></svg></button><button id="dash"><svg viewBox="0 0 32 32"><path d="M2 5h7l10 11L9 27H2l10-11zm12 0h7l10 11-10 11h-7l10-11z"/></svg></button></div>
 <button id="pause" aria-label="Back / Pause">Ⅱ</button>
 <input id="text" hidden autocomplete="off" autocapitalize="none" placeholder="输入 / Type here">
 </div>
@@ -40,3 +41,4 @@ const engine=new Engine({executable:'index',mainPack:'index.pck',canvas:document
 engine.startGame({onProgress:(n,total)=>{if(total)bar.value=n/total}}).then(()=>panel.remove()).catch(e=>{panel.textContent='加载失败 / Load failed. WebGL 2 required. '+e;console.error(e)});
 </script>
 </html>
+

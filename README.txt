@@ -9,8 +9,8 @@
 | 操作 | 键盘和鼠标 | 手机 |
 | --- | --- | --- |
 | 移动 | WASD 或方向键 | 拖动左侧摇杆 |
-| 攻击 | J 或鼠标左键，可按住 | 按住攻击 |
-| 闪避 | 空格或鼠标右键 | 点闪避 |
+| 攻击 | J 或鼠标左键，可按住 | 按住红色剑形键 |
+| 闪避 | 空格或鼠标右键 | 点蓝色双箭头 |
 | 暂停或返回 | Esc | 右侧暂停键 |
 | 全屏 | F11 | 右上角全屏键 |
 
@@ -25,8 +25,8 @@ Win two rounds by knocking your rival out of the ring. The arena shrinks after 1
 | Action | Keyboard and mouse | Touch |
 | --- | --- | --- |
 | Move | WASD or arrow keys | Drag the left stick |
-| Attack | Hold J or left click | Hold Hit |
-| Dash | Space or right click | Tap Dash |
+| Attack | Hold J or left click | Hold the red sword |
+| Dash | Space or right click | Tap the blue chevrons |
 | Pause or back | Esc | Pause button |
 | Fullscreen | F11 | Top-right button |
 
@@ -39,3 +39,4 @@ Use a current browser with WebGL 2. The initial download includes the engine, ga
 GitHub Actions 校验 Godot 4.5.1 官方模板，打包网页适配脚本与 Noto Sans SC 字体，运行 Chrome 启动测试后发布到 Pages。原始资源包来自 Windows 试玩版 0.3.0，仓库不包含完整可编辑工程。
 
 GitHub Actions verifies the official Godot 4.5.1 template, packages the web adapter and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), runs a Chrome launch test and publishes to Pages. The original pack comes from the Windows 0.3.0 demo. The complete editable Godot project is unavailable.
+
