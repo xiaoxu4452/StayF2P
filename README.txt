@@ -1,28 +1,41 @@
-﻿你能坚持多久不充值？    v0.3.0    Windows 64 位独立试玩版
+# StayF2P · 你能坚持多久不充值？
 
-先完整解压，再双击 StayF2P.exe。不用安装 Steam，也不用联网。
-对手都是电脑。所有“充值”都只需要打字，不会扣钱。
+[在线游玩 · Play in browser](https://xiaoxu4452.github.io/StayF2P/) | [Godot licenses](public/Godot-LICENSES.txt)
 
-三局两胜，把对手打出擂台就能拿下一局。小心，14 秒后擂台会缩小！
+## 中文
 
-WASD 或方向键       移动
-J 或鼠标左键        攻击，按住可在进入射程后自动出手
-空格或鼠标右键      闪避
-Esc                 暂停或返回
-F11                 切换全屏
+三局两胜。把对手击出擂台即可得分，14 秒后擂台开始缩小。对手均为电脑。充值仅为打字模拟，不涉及真实支付。大厅左下角可切换语言。
 
-打字后如果没法移动，试试切回英文输入模式，或者用方向键。
-游戏自动保存在 %APPDATA%\StayF2P，本试玩版不使用 Steam 成就或云存档。
+| 操作 | 键盘和鼠标 | 手机 |
+| --- | --- | --- |
+| 移动 | WASD 或方向键 | 拖动左侧摇杆 |
+| 攻击 | J 或鼠标左键，可按住 | 按住攻击 |
+| 闪避 | 空格或鼠标右键 | 点闪避 |
+| 暂停或返回 | Esc | 右侧暂停键 |
+| 全屏 | F11 | 右上角全屏键 |
 
-玩完告诉我，你坚持了多久才第一次“充值”？要是遇到问题，发张截图给我就好。
+手机竖屏时画面自动旋转，请将手机向左转至横向。首次轻触游戏区域会尝试全屏并锁定横向。部分浏览器限制全屏或锁定方向，此时仍可使用旋转布局。模拟充值时轻触输入框调出键盘。
 
-How Long Can You Stay F2P?    v0.3.0    Windows x64
+请使用支持 WebGL 2 的新版浏览器。首次加载需要下载引擎、游戏及中文字体。进度保存在当前浏览器的站点数据中，清除数据可能丢失进度。网页版与 Windows 版存档独立，无 Steam 成就或云同步。
 
-Extract the entire ZIP and run StayF2P.exe. No Steam or internet needed.
-Choose English in the bottom-left corner of the lobby. All rivals are bots.
-Every top-up is a typing joke. There are no real payments.
+## English
 
-Knock your rival out of the ring twice to win. The ring shrinks after 14 seconds.
-Move with WASD or arrow keys. Hold J or left click to attack in range.
-Dash with Space or right click. Esc pauses or goes back. F11 toggles fullscreen.
-Progress saves locally. Steam achievements and cloud saves are disabled in this build.
+Win two rounds by knocking your rival out of the ring. The arena shrinks after 14 seconds. All rivals are bots. Top-ups are typing challenges with no real payments. Switch languages in the lower-left corner of the lobby.
+
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Move | WASD or arrow keys | Drag the left stick |
+| Attack | Hold J or left click | Hold Hit |
+| Dash | Space or right click | Tap Dash |
+| Pause or back | Esc | Pause button |
+| Fullscreen | F11 | Top-right button |
+
+The game rotates automatically in portrait. Turn the phone counterclockwise to play. The first tap on the game requests fullscreen and landscape lock. Browsers that restrict these features keep the rotated layout. Tap the text field to type during mock top-ups.
+
+Use a current browser with WebGL 2. The initial download includes the engine, game and Chinese font. Progress is local to this browser and can be lost if site data is cleared. Windows saves are separate. Steam achievements and cloud sync are disabled.
+
+## 构建 · Build
+
+GitHub Actions 校验 Godot 4.5.1 官方模板，打包网页适配脚本与 Noto Sans SC 字体，运行 Chrome 启动测试后发布到 Pages。原始资源包来自 Windows 试玩版 0.3.0，仓库不包含完整可编辑工程。
+
+GitHub Actions verifies the official Godot 4.5.1 template, packages the web adapter and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), runs a Chrome launch test and publishes to Pages. The original pack comes from the Windows 0.3.0 demo. The complete editable Godot project is unavailable.

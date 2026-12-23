@@ -1,6 +1,41 @@
-# 你能坚持多久不充值？
-[在线游玩](https://xiaoxu4452.github.io/StayF2P/) · v0.3.0
+# StayF2P · 你能坚持多久不充值？
 
-推荐使用支持 WebGL 2 的桌面浏览器。WASD 或方向键移动，J 或左键攻击，空格或右键闪避，Esc 暂停。所有充值均为模拟打字。浏览器存档与 Windows 版独立。
+[在线游玩 · Play in browser](https://xiaoxu4452.github.io/StayF2P/) | [Godot licenses](public/Godot-LICENSES.txt)
 
-GitHub Actions 校验并安装 Godot 4.5.1 单线程 Web 模板，加载从 Windows 试玩版提取的原始资源包。仓库不含可编辑工程源码。
+## 中文
+
+三局两胜。把对手击出擂台即可得分，14 秒后擂台开始缩小。对手均为电脑。充值仅为打字模拟，不涉及真实支付。大厅左下角可切换语言。
+
+| 操作 | 键盘和鼠标 | 手机 |
+| --- | --- | --- |
+| 移动 | WASD 或方向键 | 拖动左侧摇杆 |
+| 攻击 | J 或鼠标左键，可按住 | 按住攻击 |
+| 闪避 | 空格或鼠标右键 | 点闪避 |
+| 暂停或返回 | Esc | 右侧暂停键 |
+| 全屏 | F11 | 右上角全屏键 |
+
+手机竖屏时画面自动旋转，请将手机向左转至横向。首次轻触游戏区域会尝试全屏并锁定横向。部分浏览器限制全屏或锁定方向，此时仍可使用旋转布局。模拟充值时轻触输入框调出键盘。
+
+请使用支持 WebGL 2 的新版浏览器。首次加载需要下载引擎、游戏及中文字体。进度保存在当前浏览器的站点数据中，清除数据可能丢失进度。网页版与 Windows 版存档独立，无 Steam 成就或云同步。
+
+## English
+
+Win two rounds by knocking your rival out of the ring. The arena shrinks after 14 seconds. All rivals are bots. Top-ups are typing challenges with no real payments. Switch languages in the lower-left corner of the lobby.
+
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Move | WASD or arrow keys | Drag the left stick |
+| Attack | Hold J or left click | Hold Hit |
+| Dash | Space or right click | Tap Dash |
+| Pause or back | Esc | Pause button |
+| Fullscreen | F11 | Top-right button |
+
+The game rotates automatically in portrait. Turn the phone counterclockwise to play. The first tap on the game requests fullscreen and landscape lock. Browsers that restrict these features keep the rotated layout. Tap the text field to type during mock top-ups.
+
+Use a current browser with WebGL 2. The initial download includes the engine, game and Chinese font. Progress is local to this browser and can be lost if site data is cleared. Windows saves are separate. Steam achievements and cloud sync are disabled.
+
+## 构建 · Build
+
+GitHub Actions 校验 Godot 4.5.1 官方模板，打包网页适配脚本与 Noto Sans SC 字体，运行 Chrome 启动测试后发布到 Pages。原始资源包来自 Windows 试玩版 0.3.0，仓库不包含完整可编辑工程。
+
+GitHub Actions verifies the official Godot 4.5.1 template, packages the web adapter and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), runs a Chrome launch test and publishes to Pages. The original pack comes from the Windows 0.3.0 demo. The complete editable Godot project is unavailable.
