@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你能坚持多久不充值？ · StayF2P</title>
+<style>
+body{margin:0;background:#101329;color:#ffec65;font: bold 18px system-ui}
+canvas{display:block;outline:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:16px;background:#101329}
+progress{width:100%;accent-color:#ffec65}
+</style>
+<canvas id="canvas" tabindex="0">请使用支持 WebGL 2 的浏览器</canvas>
+<div id="loading">你能坚持多久不充值？<progress></progress></div>
+<script src="index.js"></script>
+<script>
+const panel=document.querySelector('#loading'),bar=document.querySelector('progress');
+const engine=new Engine({executable:'index',mainPack:'index.pck',canvas:document.querySelector('canvas'),canvasResizePolicy:2,focusCanvas:true});
+engine.startGame({onProgress:(n,total)=>{if(total)bar.value=n/total}}).then(()=>panel.remove()).catch(e=>{panel.textContent='加载失败，请刷新或检查 WebGL 2 支持。 '+e;console.error(e)});
+</script>
+</html>

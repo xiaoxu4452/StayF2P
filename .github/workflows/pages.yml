@@ -1,0 +1,37 @@
+name: Pages
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.5.1 single-threaded Web runtime
+        run: |
+          base=https://github.com/godotengine/godot-builds/releases/download/4.5.1-stable
+          file=Godot_v4.5.1-stable_export_templates.tpz
+          curl -fsSL --retry 3 "$base/$file" -o "$file"
+          curl -fsSL "$base/SHA512-SUMS.txt" | grep "$file" | sha512sum -c
+          unzip -p "$file" templates/web_nothreads_release.zip > runtime.zip
+          unzip runtime.zip -d runtime
+          for f in runtime/godot.*; do cp "$f" "public/index${f#runtime/godot}"; done
+          git restore public/index.html
+          ls -lh public
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+      - name: Browser smoke test
+        run: |
+          npm install playwright
+          python -m http.server 8000 -d public &
+          node test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preview
+          path: preview.png
