@@ -43,6 +43,8 @@ GitHub Actions verifies the official Godot 4.5.1 template, packages the web adap
 
 ## 本地缓存与离线游玩 · Local cache and offline play
 
-首次联网加载完成后，请用同一浏览器、同一网址再次打开。新版浏览器会在允许的情况下缓存游戏和页面。下载中断后刷新即可复用已校验的分块。无痕模式、空间不足或清除网站数据都可能使缓存失效。请勿为刷新缓存随意清除网站数据，以免同时删除存档。
+首次联网加载完成后，请用同一浏览器、同一网址再次打开。新版浏览器会在允许的情况下缓存游戏和页面。下载中断或加载失败后，点击“重试”即可只补下未完成的分块（已校验分块和断点进度都会保留，无需整页重下）。无痕模式、空间不足或清除网站数据都可能使缓存失效。请勿为刷新缓存随意清除网站数据，以免同时删除存档。
 
-After the first successful online launch, reopen the same URL in the same browser. Supported browsers cache the page and game locally. Refresh after an interruption to reuse verified chunks. Private browsing, storage pressure or clearing site data may remove cached files. Clearing site data may also delete saves.
+After the first successful online launch, reopen the same URL in the same browser. Supported browsers cache the page and game locally. If a download is interrupted or fails, use Retry to fetch only missing chunks (verified chunks and byte ranges are reused). Private browsing, storage pressure or clearing site data may remove cached files. Clearing site data may also delete saves.
+
+加载器将引擎、游戏包、脚本与音频 worklet 统一切成 256KB 的内容寻址分块（SHA-256 校验），由同源 Pages 与多个加速镜像（jsDelivr 的 gcore / testingcf 节点、gh-proxy 等）错峰竞速下载：本机或同源速度快时只走同源；同源卡死或速度过慢时自动切换镜像并支持 Range 断点续传。分块随 Actions 发布到 `web-dist` 分支，供各镜像直接拉取。

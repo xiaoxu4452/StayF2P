@@ -1,7 +1,7 @@
 name: Pages
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 jobs:
@@ -32,11 +32,33 @@ jobs:
           ls -l zh.ttf small.ttf
           mv small.ttf zh.ttf
           python pack.py
-          python optimize.py build
+      - name: Publish runtime chunks to web-dist and build Pages site
+        run: |
+          set -euo pipefail
+          python optimize.py build web-dist-placeholder
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/webdist.index"
+          rm -f "$GIT_INDEX_FILE"
+          for f in public/parts/*.bin; do
+            b=$(basename "$f")
+            h=$(git hash-object -w "$f")
+            git update-index --add --cacheinfo "100644,$h,parts/$b"
+          done
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Web runtime chunks for ${{ github.sha }}")
+          git push --force origin "$commit:refs/heads/web-dist"
+          echo "DIST_SHA=$commit" >> "$GITHUB_ENV"
+          rm -f "$GIT_INDEX_FILE"
+          python optimize.py build "$commit"
+      - name: Verify CDN mirror distribution
+        run: |
+          sample=$(ls public/parts/*.bin | head -n 1 | xargs -r basename)
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --max-time 40 -o /dev/null "https://gh-proxy.com/https://raw.githubusercontent.com/${{ github.repository }}/${DIST_SHA}/parts/$sample" || echo "::warning::gh-proxy mirror not ready yet"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --max-time 40 -o /dev/null "https://gcore.jsdelivr.net/gh/${{ github.repository }}@${DIST_SHA}/parts/$sample" || echo "::warning::jsdelivr mirror not ready yet"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-
       - name: Browser smoke test
         run: |
           npm install playwright
@@ -51,8 +73,3 @@ jobs:
             preview.png
             match.png
             desktop.png
-
-
-
-
-
