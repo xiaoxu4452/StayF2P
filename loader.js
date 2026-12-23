@@ -34,11 +34,29 @@ async function part([hash,size]){
     }
   }catch{}
   for(let i=0;!bytes&&i<4;i++){
-    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000+i*10000)
+    const ctrl=new AbortController()
+    let timer
+    function arm(){
+      clearTimeout(timer)
+      timer=setTimeout(()=>ctrl.abort(),25000+i*10000)
+    }
+    arm()
     try{
       const res=await request(url,{signal:ctrl.signal,cache:i?'reload':'default'})
       if(!res.ok)throw Error('HTTP '+res.status)
-      const b=await res.arrayBuffer()
+      const reader=res.body.getReader()
+      const buffer=new Uint8Array(size)
+      let offset=0
+      for(;;){
+        const {value,done}=await reader.read()
+        if(done)break
+        if(offset+value.length>size){ctrl.abort();throw Error('Unexpected length')}
+        buffer.set(value,offset)
+        offset+=value.length
+        arm()
+      }
+      clearTimeout(timer)
+      const b=buffer.buffer
       if(!await valid(b,hash,size))throw Error('Invalid data')
       bytes=b
       try{await cache?.put(url,new Response(b))}catch{}
@@ -83,3 +101,4 @@ window.failed=err=>{
 }
 
 })();
+
