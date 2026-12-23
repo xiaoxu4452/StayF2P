@@ -40,3 +40,9 @@ GitHub Actions 校验 Godot 4.5.1 官方模板，打包网页适配脚本与 Not
 
 GitHub Actions verifies the official Godot 4.5.1 template, packages the web adapter and [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc), runs a Chrome launch test and publishes to Pages. The original pack comes from the Windows 0.3.0 demo. The complete editable Godot project is unavailable.
 
+
+## 本地缓存与离线游玩 · Local cache and offline play
+
+首次联网加载完成后，请用同一浏览器、同一网址再次打开。新版浏览器会在允许的情况下缓存游戏和页面。下载中断后刷新即可复用已校验的分块。无痕模式、空间不足或清除网站数据都可能使缓存失效。请勿为刷新缓存随意清除网站数据，以免同时删除存档。
+
+After the first successful online launch, reopen the same URL in the same browser. Supported browsers cache the page and game locally. Refresh after an interruption to reuse verified chunks. Private browsing, storage pressure or clearing site data may remove cached files. Clearing site data may also delete saves.

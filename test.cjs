@@ -22,13 +22,14 @@ await page.waitForTimeout(200)
 await page.screenshot({path:'match.png'})
 console.log('Chunk requests',chunks)
 if(!chunks)throw Error('Chunk loading inactive')
-await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
+await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:10000})
 await page.context().setOffline(true)
 await page.reload()
 await page.waitForSelector('main[data-screen="home"]',{timeout:20000})
 console.log('Offline launch passed')
 }finally{await browser.close()}
 })()
+
 
 
 

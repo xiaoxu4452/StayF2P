@@ -1,3 +1,4 @@
+(()=>{
 const assets=/*MANIFEST*/{}
 const panel=document.querySelector('#loading'),bar=document.querySelector('progress'),statusLine=document.querySelector('#status')
 const request=window.fetch.bind(window)
@@ -80,3 +81,5 @@ window.failed=err=>{
   statusLine.textContent='加载失败 / Load failed'
   document.querySelector('#retry').hidden=false
 }
+
+})();
