@@ -31,14 +31,9 @@ button svg{width:65%;height:65%;fill:white;pointer-events:none}
 <button id="pause" aria-label="Back / Pause">Ⅱ</button>
 <input id="text" hidden autocomplete="off" autocapitalize="none" placeholder="输入 / Type here">
 </div>
-<div id="loading">StayF2P<progress></progress></div>
+<div id="loading">StayF2P<progress></progress><small id="status">准备加载 / Loading…</small><button hidden id="retry" style="position:static;border-radius:6px;font-size:16px" onclick="location.reload()">重试 / Retry</button></div>
 </main>
-<script src="mobile.js"></script>
-<script src="index.js"></script>
-<script>
-const panel=document.querySelector('#loading'),bar=document.querySelector('progress');
-const engine=new Engine({executable:'index',mainPack:'index.pck',canvas:document.querySelector('canvas'),canvasResizePolicy:0,focusCanvas:true});
-engine.startGame({onProgress:(n,total)=>{if(total)bar.value=n/total}}).then(()=>panel.remove()).catch(e=>{panel.textContent='加载失败 / Load failed. WebGL 2 required. '+e;console.error(e)});
-</script>
+<script>/*LOADER*/</script>
+<script src="mobile.js" onerror="failed(event)"></script>
+<script src="index.js" onload="startGame()" onerror="failed(event)"></script>
 </html>
-
