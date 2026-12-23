@@ -12,8 +12,11 @@ func _process(_delta):
         initialized = true
         var chinese := FontFile.new()
         if chinese.load_dynamic_font("res://zh.ttf") == OK:
-            game.font.fallbacks = [chinese]
-            game.heavy.fallbacks = [chinese]
+            var medium := FontVariation.new()
+            medium.base_font = chinese
+            medium.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 550}
+            game.font.fallbacks = [medium]
+            game.heavy.fallbacks = [medium]
             game.queue_redraw()
             print("Web font ready")
     var state = str(game.screen) + "|" + str(game.entry.visible) + "|" + str(game.english)
@@ -26,3 +29,8 @@ func _process(_delta):
         browser.typedValue = null
         game.entry.text = value
         game.entry.text_changed.emit(value)
+
+func _input(event):
+    if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+        print("Dash key received")
+

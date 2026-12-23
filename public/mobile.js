@@ -71,7 +71,7 @@ overlay.addEventListener('pointerup',e=>{if(e.target===overlay)fullscreen()},{on
 window.gameState=state=>{
   const [screen,typing,en]=state.split('|')
   stage.dataset.screen=screen
-  el('fight').hidden=!['match','fight','battle','duel','playing'].includes(screen)
+  el('fight').hidden=!['ready','play','match','fight','battle','duel','playing','round'].includes(screen)
   el('hit').textContent=en==='true'?'Hit':'攻击'
   el('dash').textContent=en==='true'?'Dash':'闪避'
   el('text').hidden=typing!=='true'
@@ -79,3 +79,4 @@ window.gameState=state=>{
 }
 el('text').oninput=e=>window.typedValue=e.target.value
 for(const t of ['keydown','keyup'])el('text').addEventListener(t,e=>e.stopPropagation())
+
