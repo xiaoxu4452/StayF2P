@@ -21,6 +21,12 @@ jobs:
           for f in runtime/godot.*; do cp "$f" "public/index${f#runtime/godot}"; done
           git restore public/index.html
           ls -lh public
+      - name: Bundle Noto Sans SC
+        run: |
+          fonts=https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc
+          curl -fsSL "$fonts/NotoSansSC%5Bwght%5D.ttf" -o zh.ttf
+          curl -fsSL "$fonts/OFL.txt" -o public/OFL.txt
+          python pack.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
@@ -34,4 +40,8 @@ jobs:
         if: always()
         with:
           name: preview
-          path: preview.png
+          path: |
+            preview.png
+            match.png
+
+
