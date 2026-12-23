@@ -1,21 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>你能坚持多久不充值？ · StayF2P</title>
+<link rel="icon" href="data:,">
 <style>
-body{margin:0;background:#101329;color:#ffec65;font: bold 18px system-ui}
-canvas{display:block;outline:none}
-#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:16px;background:#101329}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#090918;color:#ffec65;font:bold 18px system-ui;overflow:hidden}
+main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+canvas,#touch,#loading{position:absolute;inset:0;width:100%!important;height:100%!important;outline:none}
+#loading{display:grid;place-content:center;text-align:center;gap:16px;background:#101329}
 progress{width:100%;accent-color:#ffec65}
+button,#pad{position:absolute;background:#101329b8;color:white;border:2px solid #fff9;border-radius:50%;font:bold 4vh system-ui;display:grid;place-items:center}
+#pad{left:5%;bottom:10%;width:17%;aspect-ratio:1;background:#10132970}
+#stick{width:42%;aspect-ratio:1;border-radius:50%;background:#ffffff9c;pointer-events:none}
+#hit{right:4%;bottom:12%;background:#df3046ce;width:13%;aspect-ratio:1}
+#dash{right:18%;bottom:9%;width:10%;aspect-ratio:1;background:#126faaca}
+#pause{right:1%;top:15%;width:6%;aspect-ratio:1}
+#full{right:1%;top:1%;width:6%;aspect-ratio:1}
+#text{position:absolute;top:5%;left:25%;width:50%;font-size:16px;user-select:text}
+[hidden]{display:none!important}
 </style>
-<canvas id="canvas" tabindex="0">请使用支持 WebGL 2 的浏览器</canvas>
-<div id="loading">你能坚持多久不充值？<progress></progress></div>
-<script>window.gameState=()=>{}</script><script src="index.js"></script>
+<main>
+<canvas width="1280" height="720" id="canvas" tabindex="0">WebGL 2 required</canvas>
+<div id="touch" hidden>
+<button id="full" aria-label="Fullscreen">⛶</button>
+<div id="fight" hidden><div id="pad"><div id="stick"></div></div>
+<button id="hit">攻击</button><button id="dash">闪避</button></div>
+<button id="pause" aria-label="Back / Pause">Ⅱ</button>
+<input id="text" hidden autocomplete="off" autocapitalize="none" placeholder="输入 / Type here">
+</div>
+<div id="loading">StayF2P<progress></progress></div>
+</main>
+<script src="mobile.js"></script>
+<script src="index.js"></script>
 <script>
 const panel=document.querySelector('#loading'),bar=document.querySelector('progress');
-const engine=new Engine({executable:'index',mainPack:'index.pck',canvas:document.querySelector('canvas'),canvasResizePolicy:2,focusCanvas:true});
-engine.startGame({onProgress:(n,total)=>{if(total)bar.value=n/total}}).then(()=>panel.remove()).catch(e=>{panel.textContent='加载失败，请刷新或检查 WebGL 2 支持。 '+e;console.error(e)});
+const engine=new Engine({executable:'index',mainPack:'index.pck',canvas:document.querySelector('canvas'),canvasResizePolicy:0,focusCanvas:true});
+engine.startGame({onProgress:(n,total)=>{if(total)bar.value=n/total}}).then(()=>panel.remove()).catch(e=>{panel.textContent='加载失败 / Load failed. WebGL 2 required. '+e;console.error(e)});
 </script>
 </html>
-

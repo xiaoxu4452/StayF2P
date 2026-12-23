@@ -30,12 +30,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - uses: actions/deploy-pages@v4
+
       - name: Browser smoke test
         run: |
           npm install playwright
           python -m http.server 8000 -d public &
           node test.cjs
+      - uses: actions/deploy-pages@v4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -43,5 +44,6 @@ jobs:
           path: |
             preview.png
             match.png
+
 
 

@@ -23,6 +23,7 @@ for _ in range(count):
         variant = struct.pack('<I',4)+field(path)+bytes(-len(path)%4)
         settings.extend(field(b'autoload/WebFont')+field(variant))
         struct.pack_into('<QQ16s',directory,pos,len(data)-112,len(settings),hashlib.md5(settings).digest())
+        del directory[pos+36:]
         data.extend(settings)
         data.extend(bytes(-len(data)%16))
         break
@@ -41,4 +42,5 @@ for name, source in [('webfont.gd','webfont.gd'), ('zh.ttf','zh.ttf')]:
 struct.pack_into('<I',directory,0,count)
 struct.pack_into('<Q',data,32,len(data))
 p.write_bytes(data+directory)
+
 

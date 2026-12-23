@@ -21,3 +21,8 @@ func _process(_delta):
         last = state
         print("Web UI ",state)
         browser.gameState(state)
+    if game.entry.visible and browser.typedValue != null:
+        var value = browser.typedValue
+        browser.typedValue = null
+        game.entry.text = value
+        game.entry.text_changed.emit(value)
