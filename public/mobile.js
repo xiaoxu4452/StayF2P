@@ -1,5 +1,7 @@
 const el=id=>document.getElementById(id),stage=document.querySelector('main'),surface=el('canvas'),overlay=el('touch')
-const mobile=navigator.maxTouchPoints>0
+const mobile=!!navigator.userAgentData?.mobile ||
+  /Android|iPhone|iPad|iPod|Windows Phone|Mobile|HarmonyOS/i.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
 overlay.hidden=!mobile
 let rotated=false
 function layout(){
@@ -73,6 +75,7 @@ window.gameState=state=>{
   if(screen==='home') el('pause').hidden=true
   else el('pause').hidden=false
   stage.dataset.screen=screen
+  if(!mobile)return
   el('fight').hidden=!['ready','play','match','fight','battle','duel','playing','round'].includes(screen)
   if(el('fight').hidden)for(const id of held.keys())release(id)
   el('hit').ariaLabel=en==='true'?'Hit':'攻击'
@@ -82,5 +85,6 @@ window.gameState=state=>{
 }
 el('text').oninput=e=>window.typedValue=e.target.value
 for(const t of ['keydown','keyup'])el('text').addEventListener(t,e=>e.stopPropagation())
+
 
 

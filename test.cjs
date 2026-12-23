@@ -1,7 +1,7 @@
 (async()=>{
 const browser=await require('playwright').chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
-const page=await browser.newPage({locale:'zh-CN',isMobile:true,hasTouch:true,viewport:{width:390,height:844}})
+const page=await browser.newPage({...require('playwright').devices['Pixel 7'],locale:'zh-CN',viewport:{width:390,height:844}})
 page.on('console',m=>console.log(m.text()))
 page.on('pageerror',console.error)
 let chunks=0
@@ -27,8 +27,19 @@ await page.context().setOffline(true)
 await page.reload()
 await page.waitForSelector('main[data-screen="home"]',{timeout:20000})
 console.log('Offline launch passed')
+await page.close()
+const pc=await browser.newPage({hasTouch:true,viewport:{width:1280,height:720}})
+await pc.goto('http://localhost:8000/')
+await pc.waitForSelector('main[data-screen="home"]')
+await pc.mouse.click(228,433)
+await pc.waitForSelector('main[data-screen="battle"]')
+if(await pc.locator('#touch').isVisible()||await pc.locator('#hit').isVisible())throw Error('Desktop controls visible')
+await pc.keyboard.press('Space')
+await pc.screenshot({path:'desktop.png'})
+console.log('Touchscreen desktop passed')
 }finally{await browser.close()}
 })()
+
 
 
 

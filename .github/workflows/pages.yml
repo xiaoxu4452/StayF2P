@@ -50,6 +50,8 @@ jobs:
           path: |
             preview.png
             match.png
+            desktop.png
+
 
 
 
